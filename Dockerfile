@@ -24,5 +24,3 @@ RUN sed -i 's/Listen 80/Listen ${PORT}/g' /etc/apache2/ports.conf     && sed -i 
 # Expose port (Railway uses this)
 EXPOSE 80
 
-# Start Apache
-CMD ["apache2-foreground"]
