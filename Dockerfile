@@ -7,7 +7,13 @@ ENV PORT=80
 RUN a2enmod rewrite
 
 # Install required PHP extensions including PostgreSQL
-RUN apt-get update && apt-get install -y     libpq-dev     && docker-php-ext-install pdo pdo_mysql pdo_pgsql pgsql mysqli
+RUN apt-get update && apt-get install -y \
+    libpq-dev \
+    && docker-php-ext-install pdo pdo_mysql pdo_pgsql pgsql mysqli \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Fix MPM conflict: disable mpm_event and mpm_worker, ensure only mpm_prefork is active (required for mod_php)
+RUN a2dismod mpm_event mpm_worker || true && a2enmod mpm_prefork
 
 # Copy application files
 COPY . /var/www/html/
